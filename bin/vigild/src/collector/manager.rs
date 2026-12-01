@@ -287,6 +287,8 @@ mod tests {
         );
     }
 
+    // Module units depend on the target OS; Linux-only units have no launchd job.
+    #[cfg(target_os = "macos")]
     #[test]
     fn every_unit_a_module_names_is_a_launchd_job_the_mac_package_installs() {
         let jobs = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../packaging/macos/launchd");
