@@ -26,7 +26,7 @@ const OBJECTS_WIDTH: usize = 7;
 
 const READ_WIDTH: usize = 8;
 
-const COLLECTOR_WIDTH: usize = 31;
+const COLLECTOR_WIDTH: usize = 37;
 
 const NAME_LEAST: usize = SECTION.len();
 

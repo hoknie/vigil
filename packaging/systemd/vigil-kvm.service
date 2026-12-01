@@ -1,0 +1,32 @@
+[Unit]
+Description=vigil: read KVM virtual machines through read-only libvirt
+After=libvirtd.service virtqemud.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/vigil-kvm-dump
+TimeoutStartSec=120s
+KillMode=control-group
+MemoryMax=128M
+TasksMax=16
+StateDirectory=vigil/kvm
+StateDirectoryMode=0700
+UMask=0077
+User=root
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectHome=yes
+ProtectSystem=strict
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX
+StandardOutput=journal
+StandardError=journal

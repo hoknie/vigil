@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 
 pub const SCHEMA_VERSION: SchemaVersion = SchemaVersion {
     major: 1,
-    minor: 10,
+    minor: 11,
 };
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]

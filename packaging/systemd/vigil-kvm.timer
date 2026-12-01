@@ -1,0 +1,11 @@
+[Unit]
+Description=vigil: refresh the KVM inventory every two minutes
+
+[Timer]
+OnBootSec=15s
+OnUnitActiveSec=120s
+AccuracySec=5s
+Unit=vigil-kvm.service
+
+[Install]
+WantedBy=timers.target

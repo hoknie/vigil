@@ -1,0 +1,12 @@
+[package]
+name = "vigil-kvm-dump"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+vigil-kvm = { path = "../../crates/collectors/vigil-kvm" }
+serde_json.workspace = true
+
+[dev-dependencies]
+vigil-collect = { path = "../../crates/core/vigil-collect" }

@@ -19,6 +19,7 @@ pub fn modules() -> Vec<Box<dyn Module>> {
         Box::new(vigil_files::Files),
         Box::new(vigil_containers::Containers),
         Box::new(vigil_engines::Engines),
+        Box::new(vigil_kvm::Kvm),
     ]
 }
 
@@ -80,7 +81,7 @@ mod tests {
 
         assert_eq!(
             reads(holding(named).expect("a section under that name")),
-            vec!["containers", "containers-engines"],
+            vec!["containers", "containers-engines", "kvm"],
             "a section put in the place of another for one test is put back when the test \
              ends, or the next test reads a console this build does not ship"
         );
@@ -88,11 +89,11 @@ mod tests {
 
     #[test]
     fn the_containers_screen_is_the_host_then_every_engine_as_the_modules_are_linked() {
-        let containers = holding("containers").expect("the containers screen");
+        let containers = holding("virtualization").expect("the containers screen");
 
         assert_eq!(
             containers.groups(),
-            vec!["host", "docker", "podman"],
+            vec!["host", "docker", "podman", "kvm"],
             "what /proc sees comes first, because it sees a container of any runtime, and the \
              engines follow in the order their dumps are read"
         );

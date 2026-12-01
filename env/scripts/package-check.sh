@@ -40,7 +40,7 @@ echo "arch: $(uname -m)   kernel: $(uname -r)"
 echo "package: $PACKAGE"
 [ -f "$PACKAGE" ] || { echo "no such package — build it first" >&2; exit 2; }
 
-for leftover in /usr/sbin/vigild /usr/bin/vigil /usr/sbin/vigil-audit-plugin /usr/sbin/vigil-container-dump /etc/vigil /var/lib/vigil; do
+for leftover in /usr/sbin/vigild /usr/bin/vigil /usr/sbin/vigil-audit-plugin /usr/sbin/vigil-container-dump /usr/sbin/vigil-kvm-dump /etc/vigil /var/lib/vigil; do
     [ -e "$leftover" ] && { echo "this machine is not clean: $leftover exists" >&2; exit 2; }
 done
 
@@ -55,6 +55,7 @@ expect_mode /usr/sbin/vigild 755
 expect_mode /usr/bin/vigil 755
 expect_mode /usr/sbin/vigil-audit-plugin 755
 expect_mode /usr/sbin/vigil-container-dump 755
+expect_mode /usr/sbin/vigil-kvm-dump 755
 expect_mode /etc/vigil 700
 expect_mode /etc/vigil/vigil.yaml 600
 expect_mode /etc/vigil/collectors 700
@@ -68,9 +69,12 @@ expect_mode /etc/logrotate.d/vigil 644
 expect_mode /usr/lib/systemd/system/vigild.service 644
 expect_mode /usr/lib/systemd/system/vigil-containers.service 644
 expect_mode /usr/lib/systemd/system/vigil-containers.timer 644
+expect_mode /usr/lib/systemd/system/vigil-kvm.service 644
+expect_mode /usr/lib/systemd/system/vigil-kvm.timer 644
 expect_mode /usr/lib/tmpfiles.d/vigil.conf 644
 expect_mode /var/lib/vigil 700
 expect_mode /var/lib/vigil/containers 700
+expect_mode /var/lib/vigil/kvm 700
 expect_mode /var/log/vigil 700
 expect_mode /run/vigil 700
 expect_mode /etc/audit 750
@@ -192,6 +196,7 @@ wait "$daemon" 2>/dev/null
 say "the state directory has something in it, and it is 0600"
 expect_mode /var/lib/vigil 700
 expect_mode /var/lib/vigil/containers 700
+expect_mode /var/lib/vigil/kvm 700
 expect_mode /var/lib/vigil/install_id 600
 expect_mode /var/lib/vigil/audit-spool.cursor 600
 install_id="$(cat /var/lib/vigil/install_id 2>/dev/null || true)"
@@ -269,6 +274,7 @@ deb)
     expect_absent /usr/bin/vigil
     expect_absent /usr/sbin/vigil-audit-plugin
     expect_absent /usr/sbin/vigil-container-dump
+    expect_absent /usr/sbin/vigil-kvm-dump
     expect_present /etc/vigil/vigil.yaml
     expect_present /etc/vigil/collectors/users.yaml
     expect_present /etc/vigil/watch_fs.yaml

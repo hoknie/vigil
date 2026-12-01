@@ -1,0 +1,737 @@
+{
+  "source": "kvm",
+  "classes": {
+    "kvm-console": {
+      "authentication_scope": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "exposed": {
+        "types": [
+          "boolean"
+        ],
+        "always": true
+      },
+      "guest_uuid": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "listeners": {
+        "types": [
+          "array"
+        ],
+        "always": true
+      },
+      "listeners/[]": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "name": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "owner": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "password_configured": {
+        "types": [
+          "null"
+        ],
+        "always": true
+      },
+      "state": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "type": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      }
+    },
+    "kvm-device": {
+      "addresses": {
+        "types": [
+          "array"
+        ],
+        "always": true
+      },
+      "guest_uuid": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "mode": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "name": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "owner": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "state": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "type": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      }
+    },
+    "kvm-disk": {
+      "device": {
+        "types": [
+          "null"
+        ],
+        "always": true
+      },
+      "format": {
+        "types": [
+          "null"
+        ],
+        "always": true
+      },
+      "guest_uuid": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "name": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "owner": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "pool": {
+        "types": [
+          "null"
+        ],
+        "always": true
+      },
+      "readonly": {
+        "types": [
+          "boolean"
+        ],
+        "always": true
+      },
+      "source": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "state": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "target": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "volume": {
+        "types": [
+          "null"
+        ],
+        "always": true
+      }
+    },
+    "kvm-filesystem": {
+      "guest_uuid": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "name": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "owner": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "readonly": {
+        "types": [
+          "boolean"
+        ],
+        "always": true
+      },
+      "source": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "state": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "target": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      }
+    },
+    "kvm-interface": {
+      "filter": {
+        "types": [
+          "null"
+        ],
+        "always": true
+      },
+      "guest_uuid": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "mac": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "name": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "owner": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "source": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "state": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "type": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      }
+    },
+    "kvm-network": {
+      "addresses": {
+        "types": [
+          "array"
+        ],
+        "always": true
+      },
+      "addresses/[]": {
+        "types": [
+          "object"
+        ],
+        "always": true
+      },
+      "addresses/[]/address": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "addresses/[]/dhcp_ranges": {
+        "types": [
+          "array"
+        ],
+        "always": true
+      },
+      "addresses/[]/netmask": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "addresses/[]/prefix": {
+        "types": [
+          "null"
+        ],
+        "always": true
+      },
+      "bridge": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "forward": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "name": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "owner": {
+        "types": [
+          "null"
+        ],
+        "always": true
+      },
+      "state": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "uuid": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      }
+    },
+    "kvm-pool": {
+      "allocation": {
+        "types": [
+          "null"
+        ],
+        "always": true
+      },
+      "available": {
+        "types": [
+          "null"
+        ],
+        "always": true
+      },
+      "capacity": {
+        "types": [
+          "null"
+        ],
+        "always": true
+      },
+      "name": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "owner": {
+        "types": [
+          "null"
+        ],
+        "always": true
+      },
+      "path": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "state": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "type": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "uuid": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      }
+    },
+    "kvm-volume": {
+      "allocation": {
+        "types": [
+          "null"
+        ],
+        "always": true
+      },
+      "backing_path": {
+        "types": [
+          "null"
+        ],
+        "always": true
+      },
+      "capacity": {
+        "types": [
+          "object"
+        ],
+        "always": true
+      },
+      "capacity/unit": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "capacity/value": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "format": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "key": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "name": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "owner": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "path": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "pool": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "type": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      }
+    },
+    "vm": {
+      "configuration": {
+        "types": [
+          "object"
+        ],
+        "always": true
+      },
+      "configuration/consoles": {
+        "types": [
+          "array"
+        ],
+        "always": true
+      },
+      "configuration/consoles/[]": {
+        "types": [
+          "object"
+        ],
+        "always": true
+      },
+      "configuration/consoles/[]/authentication_scope": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "configuration/consoles/[]/exposed": {
+        "types": [
+          "boolean"
+        ],
+        "always": true
+      },
+      "configuration/consoles/[]/listeners": {
+        "types": [
+          "array"
+        ],
+        "always": true
+      },
+      "configuration/consoles/[]/listeners/[]": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "configuration/consoles/[]/password_configured": {
+        "types": [
+          "null"
+        ],
+        "always": true
+      },
+      "configuration/consoles/[]/type": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "configuration/disks": {
+        "types": [
+          "array"
+        ],
+        "always": true
+      },
+      "configuration/disks/[]": {
+        "types": [
+          "object"
+        ],
+        "always": true
+      },
+      "configuration/disks/[]/device": {
+        "types": [
+          "null"
+        ],
+        "always": true
+      },
+      "configuration/disks/[]/format": {
+        "types": [
+          "null"
+        ],
+        "always": true
+      },
+      "configuration/disks/[]/pool": {
+        "types": [
+          "null"
+        ],
+        "always": true
+      },
+      "configuration/disks/[]/readonly": {
+        "types": [
+          "boolean"
+        ],
+        "always": true
+      },
+      "configuration/disks/[]/source": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "configuration/disks/[]/target": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "configuration/disks/[]/volume": {
+        "types": [
+          "null"
+        ],
+        "always": true
+      },
+      "configuration/filesystems": {
+        "types": [
+          "array"
+        ],
+        "always": true
+      },
+      "configuration/filesystems/[]": {
+        "types": [
+          "object"
+        ],
+        "always": true
+      },
+      "configuration/filesystems/[]/readonly": {
+        "types": [
+          "boolean"
+        ],
+        "always": true
+      },
+      "configuration/filesystems/[]/source": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "configuration/filesystems/[]/target": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "configuration/host_devices": {
+        "types": [
+          "array"
+        ],
+        "always": true
+      },
+      "configuration/host_devices/[]": {
+        "types": [
+          "object"
+        ],
+        "always": true
+      },
+      "configuration/host_devices/[]/addresses": {
+        "types": [
+          "array"
+        ],
+        "always": true
+      },
+      "configuration/host_devices/[]/mode": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "configuration/host_devices/[]/type": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "configuration/interfaces": {
+        "types": [
+          "array"
+        ],
+        "always": true
+      },
+      "configuration/interfaces/[]": {
+        "types": [
+          "object"
+        ],
+        "always": true
+      },
+      "configuration/interfaces/[]/filter": {
+        "types": [
+          "null"
+        ],
+        "always": true
+      },
+      "configuration/interfaces/[]/mac": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "configuration/interfaces/[]/source": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "configuration/interfaces/[]/type": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "configuration/isolation_disabled": {
+        "types": [
+          "boolean"
+        ],
+        "always": true
+      },
+      "configuration/memory": {
+        "types": [
+          "object"
+        ],
+        "always": true
+      },
+      "configuration/memory/unit": {
+        "types": [
+          "null"
+        ],
+        "always": true
+      },
+      "configuration/memory/value": {
+        "types": [
+          "null"
+        ],
+        "always": true
+      },
+      "configuration/vcpus": {
+        "types": [
+          "null"
+        ],
+        "always": true
+      },
+      "name": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "persistent_configuration": {
+        "types": [
+          "null"
+        ],
+        "always": true
+      },
+      "state": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      },
+      "uuid": {
+        "types": [
+          "string"
+        ],
+        "always": true
+      }
+    }
+  }
+}

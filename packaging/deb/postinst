@@ -30,7 +30,7 @@ configure)
     if command -v systemd-tmpfiles >/dev/null 2>&1; then
         systemd-tmpfiles --create /usr/lib/tmpfiles.d/vigil.conf >/dev/null 2>&1 || true
     fi
-    for directory in /run/vigil /var/lib/vigil /var/lib/vigil/firewall /var/lib/vigil/containers /var/log/vigil; do
+    for directory in /run/vigil /var/lib/vigil /var/lib/vigil/firewall /var/lib/vigil/containers /var/lib/vigil/kvm /var/log/vigil; do
         [ -d "$directory" ] || mkdir -p "$directory"
         chmod 0700 "$directory"
     done
@@ -45,7 +45,7 @@ configure)
     load_audit
 
     if [ -z "$2" ]; then
-        for collector in firewall containers-engines; do
+        for collector in firewall containers-engines kvm; do
             enable_collector "$collector"
         done
         if [ "$systemd" = no ]; then

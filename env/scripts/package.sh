@@ -28,11 +28,11 @@ trap cleanup EXIT
 
 
 build_binaries() {
-    say "building vigild, vigil, vigil-audit-plugin and vigil-container-dump for $TARGET"
+    say "building vigild, vigil, vigil-audit-plugin vigil-container-dump and vigil-kvm-dump for $TARGET"
 
     RUSTFLAGS="${RUSTFLAGS:-} -C linker=rust-lld" \
         cargo build --release --target "$TARGET" \
-            --bin vigild --bin vigil --bin vigil-audit-plugin --bin vigil-container-dump
+            --bin vigild --bin vigil --bin vigil-audit-plugin --bin vigil-container-dump --bin vigil-kvm-dump
 
     mkdir -p "$BINARIES"
     local built="${CARGO_TARGET_DIR:-$ROOT/target}/$TARGET/release"
@@ -40,6 +40,7 @@ build_binaries() {
     install -m 0755 "$built/vigil" "$BINARIES/vigil"
     install -m 0755 "$built/vigil-audit-plugin" "$BINARIES/vigil-audit-plugin"
     install -m 0755 "$built/vigil-container-dump" "$BINARIES/vigil-container-dump"
+    install -m 0755 "$built/vigil-kvm-dump" "$BINARIES/vigil-kvm-dump"
 
     if command -v file >/dev/null 2>&1; then
         file "$BINARIES/vigild"
@@ -63,6 +64,7 @@ stage() {
     install -D -m 0755 "$BINARIES/vigil" "$tree/usr/bin/vigil"
     install -D -m 0755 "$BINARIES/vigil-audit-plugin" "$tree/usr/sbin/vigil-audit-plugin"
     install -D -m 0755 "$BINARIES/vigil-container-dump" "$tree/usr/sbin/vigil-container-dump"
+    install -D -m 0755 "$BINARIES/vigil-kvm-dump" "$tree/usr/sbin/vigil-kvm-dump"
 
     install -d -m 0700 "$tree/etc/vigil"
     install -m 0600 "$ROOT/config/vigil.example.yaml" "$tree/etc/vigil/vigil.yaml"
@@ -80,6 +82,8 @@ stage() {
         "$tree/usr/lib/systemd/system/vigil-firewall.service"
     install -D -m 0644 "$ROOT/packaging/systemd/vigil-firewall.timer" \
         "$tree/usr/lib/systemd/system/vigil-firewall.timer"
+    install -D -m 0644 "$ROOT/packaging/systemd/vigil-kvm.service" "$tree/usr/lib/systemd/system/vigil-kvm.service"
+    install -D -m 0644 "$ROOT/packaging/systemd/vigil-kvm.timer" "$tree/usr/lib/systemd/system/vigil-kvm.timer"
     install -D -m 0644 "$ROOT/packaging/systemd/vigil-containers.service" \
         "$tree/usr/lib/systemd/system/vigil-containers.service"
     install -D -m 0644 "$ROOT/packaging/systemd/vigil-containers.timer" \
@@ -98,6 +102,7 @@ stage() {
     install -d -m 0700 "$tree/var/lib/vigil"
     install -d -m 0700 "$tree/var/lib/vigil/firewall"
     install -d -m 0700 "$tree/var/lib/vigil/containers"
+    install -d -m 0700 "$tree/var/lib/vigil/kvm"
     install -d -m 0700 "$tree/var/log/vigil"
 
     install -d -m 0755 "$tree/usr/share/doc/vigil"

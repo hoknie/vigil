@@ -30,7 +30,7 @@ systemd:
 # `systemd-analyze verify` over every unit the package ships, as installed
 unit:
     {{ JUST }} package deb
-    {{ CLEAN }} {{ CLEAN_DEB }} bash -c 'timeout -s KILL 600 sh -c "apt-get -qq update && apt-get -qq install -y --no-install-recommends systemd nftables >/dev/null && dpkg -i \"\$(ls -t dist/vigil_*_amd64.deb | head -1)\" >/dev/null && systemd-analyze verify /usr/lib/systemd/system/vigild.service /usr/lib/systemd/system/vigil-firewall.service /usr/lib/systemd/system/vigil-firewall.timer /usr/lib/systemd/system/vigil-containers.service /usr/lib/systemd/system/vigil-containers.timer && echo \"the units verify\""'
+    {{ CLEAN }} {{ CLEAN_DEB }} bash -c 'timeout -s KILL 600 sh -c "apt-get -qq update && apt-get -qq install -y --no-install-recommends systemd nftables >/dev/null && dpkg -i \"\$(ls -t dist/vigil_*_amd64.deb | head -1)\" >/dev/null && systemd-analyze verify /usr/lib/systemd/system/vigild.service /usr/lib/systemd/system/vigil-firewall.service /usr/lib/systemd/system/vigil-firewall.timer /usr/lib/systemd/system/vigil-containers.service /usr/lib/systemd/system/vigil-containers.timer /usr/lib/systemd/system/vigil-kvm.service /usr/lib/systemd/system/vigil-kvm.timer && echo \"the units verify\""'
 
 # Look inside the macOS .pkg, and run its install scripts against a scratch volume
 macos:

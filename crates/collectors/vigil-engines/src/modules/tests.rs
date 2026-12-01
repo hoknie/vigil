@@ -15,14 +15,14 @@ fn a_module_names_the_reading_it_takes_and_how_often_it_takes_it() {
 }
 
 #[test]
-fn the_engines_are_drawn_as_groups_of_the_containers_screen_and_not_as_a_screen_of_their_own() {
+fn the_engines_are_drawn_as_groups_of_the_virtualization_screen_and_not_as_a_screen_of_their_own() {
     let section = Engines
         .section()
         .expect("the engines declare what they draw");
 
     assert_eq!(
         section.name(),
-        "containers",
+        "virtualization",
         "a reader looking for a container should not have to know whether /proc or an engine \
          saw it, so the engines are the docker and podman groups of the one containers screen"
     );

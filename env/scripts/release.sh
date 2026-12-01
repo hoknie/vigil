@@ -56,6 +56,7 @@ build_archive() {
     install -m 0755 "$BINARIES/vigil" "$tree/vigil"
     install -m 0755 "$BINARIES/vigil-audit-plugin" "$tree/vigil-audit-plugin"
     install -m 0755 "$BINARIES/vigil-container-dump" "$tree/vigil-container-dump"
+    install -m 0755 "$BINARIES/vigil-kvm-dump" "$tree/vigil-kvm-dump"
     install -m 0644 "$ROOT/config/vigil.example.yaml" "$tree/vigil.example.yaml"
     mkdir -p "$tree/collectors"
     for collectors in "$ROOT"/config/collectors/*.yaml; do
@@ -65,6 +66,8 @@ build_archive() {
     install -m 0644 "$ROOT/packaging/systemd/vigild.service" "$tree/vigild.service"
     install -m 0644 "$ROOT/packaging/systemd/vigil-containers.service" "$tree/vigil-containers.service"
     install -m 0644 "$ROOT/packaging/systemd/vigil-containers.timer" "$tree/vigil-containers.timer"
+    install -m 0644 "$ROOT/packaging/systemd/vigil-kvm.service" "$tree/vigil-kvm.service"
+    install -m 0644 "$ROOT/packaging/systemd/vigil-kvm.timer" "$tree/vigil-kvm.timer"
     install -m 0644 "$ROOT/packaging/systemd/vigil-tmpfiles.conf" "$tree/vigil-tmpfiles.conf"
     install -m 0644 "$ROOT/README.md" "$tree/README.md"
     install -m 0644 "$ROOT/LICENSE" "$tree/LICENSE"

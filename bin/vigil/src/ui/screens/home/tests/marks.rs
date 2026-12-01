@@ -123,7 +123,7 @@ fn a_buffer_that_is_dropping_findings_marks_the_main_screen_and_being_behind_doe
 fn a_collector_whose_name_is_longer_than_a_sections_is_drawn_whole_at_eighty_columns() {
     for name in [
         "network",
-        "containers",
+        "containers-extra",
         "file-integrity",
         "everything-on-this-host",
     ] {

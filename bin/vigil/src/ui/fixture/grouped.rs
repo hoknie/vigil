@@ -1,7 +1,7 @@
 use vigil_model::Snapshot;
 use vigil_view::{Cell, Column, Notice, Pane, Room, RowKey, Section, Showing, Width};
 
-pub const SECTION: &str = "containers";
+pub const SECTION: &str = "virtualization";
 
 pub const HOST: &str = "host";
 
@@ -29,11 +29,11 @@ impl Section for Engines {
     }
 
     fn title(&self) -> &'static str {
-        "What is running in containers"
+        "Virtualization"
     }
 
     fn holds(&self) -> &'static str {
-        "what runs in containers"
+        "containers and guests"
     }
 
     fn panes(&self) -> Vec<Box<dyn Pane>> {

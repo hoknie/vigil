@@ -123,6 +123,7 @@ impl Screen {
         }
         let name = match name {
             FORMER_NAME_OF_THE_NETWORK => "network",
+            "containers" => "virtualization",
             other => other,
         };
         Screen::all()
@@ -195,7 +196,7 @@ mod tests {
                 (Some(4), "startup"),
                 (Some(5), "firewall"),
                 (Some(6), "system"),
-                (Some(7), "containers"),
+                (Some(7), "virtualization"),
                 (Some(8), "summary"),
                 (Some(9), "findings"),
             ],

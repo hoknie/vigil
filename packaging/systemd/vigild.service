@@ -14,6 +14,7 @@ Wants=vigil-firewall.timer
 # a docker or podman client is root on this host in one step, and the daemon runs neither.
 # To stop that reading without stopping the agent: systemctl mask vigil-containers.timer
 Wants=vigil-containers.timer
+Wants=vigil-kvm.timer
 
 StartLimitIntervalSec=60
 StartLimitBurst=5

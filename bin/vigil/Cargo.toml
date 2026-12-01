@@ -27,3 +27,4 @@ clap.workspace = true
 ratatui = "0.30"
 tui-input = "0.15"
 serde_json.workspace = true
+vigil-kvm = { path = "../../crates/collectors/vigil-kvm" }

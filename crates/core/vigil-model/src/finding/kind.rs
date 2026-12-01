@@ -128,6 +128,14 @@ kinds! {
     ContainerSecretRemoved => "container.secret.removed",
     ContainerSecretChanged => "container.secret.changed",
     ContainerRegistryInsecure => "container.registry.insecure",
+    VmNew => "vm.new",
+    VmRemoved => "vm.removed",
+    VmStateChanged => "vm.state_changed",
+    VmConfigurationChanged => "vm.configuration_changed",
+    VmIsolationDisabled => "vm.isolation_disabled",
+    VmHostFilesystem => "vm.host_filesystem",
+    VmConsoleExposed => "vm.console_exposed",
+    VmHostDevice => "vm.host_device",
     ResourceDiskLow => "resource.disk_low",
     ResourceInodeLow => "resource.inode_low",
     ResourceReboot => "resource.reboot",
@@ -162,6 +170,7 @@ kinds! {
 impl KnownKind {
     pub fn resolves(self) -> Option<KnownKind> {
         match self {
+            KnownKind::VmRemoved => Some(KnownKind::VmNew),
             KnownKind::PortListenRemoved => Some(KnownKind::PortListenNew),
             KnownKind::UserAccountRemoved => Some(KnownKind::UserAccountNew),
             KnownKind::UserSshkeyRemoved => Some(KnownKind::UserSshkeyAdded),

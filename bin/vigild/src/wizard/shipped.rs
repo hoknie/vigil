@@ -14,6 +14,10 @@ pub const WATCHED_BY: &str = "files";
 
 pub const COLLECTORS: &[Shipped] = &[
     Shipped {
+        path: "collectors/kvm.yaml",
+        text: include_str!("../../../../config/collectors/kvm.yaml"),
+    },
+    Shipped {
         path: "collectors/network.yaml",
         text: include_str!("../../../../config/collectors/network.yaml"),
     },

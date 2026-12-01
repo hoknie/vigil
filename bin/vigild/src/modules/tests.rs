@@ -166,7 +166,7 @@ fn a_module_with_no_key_of_its_own_is_handed_nothing_and_is_content_with_it() {
 }
 
 #[test]
-fn the_only_rule_of_this_build_that_speaks_on_a_first_reading_is_the_open_directory_of_the_path() {
+fn only_declared_standing_security_rules_speak_on_the_baseline() {
     let speaking: Vec<(&'static str, &'static str)> = modules()
         .iter()
         .flat_map(|module| {
@@ -181,7 +181,13 @@ fn the_only_rule_of_this_build_that_speaks_on_a_first_reading_is_the_open_direct
 
     assert_eq!(
         speaking,
-        vec![("files", "path_writable_by_all")],
+        vec![
+            ("files", "path_writable_by_all"),
+            ("kvm", "vm.isolation_disabled"),
+            ("kvm", "vm.host_filesystem"),
+            ("kvm", "vm.console_exposed"),
+            ("kvm", "vm.host_device")
+        ],
         "the first reading of a host is a silent baseline, and a rule that speaks on it is an \
          exception the specification of the baseline names one by one; a new one is a decision \
          about noise written there first"

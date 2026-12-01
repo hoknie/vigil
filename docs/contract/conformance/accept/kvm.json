@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.11",
+  "batch_id": "0193a1c2-7e10-7b22-9c04-6e1d2a8b4f78",
+  "sent_at": "2026-10-31T09:05:02.311Z",
+  "producer": {
+    "name": "vigil",
+    "version": "1.0.10"
+  },
+  "host": {
+    "host_id": "4c2a9e71d0b84f5ea6c3b19d7e20f851",
+    "install_id": "0193a0f1-2b44-7c10-8e21-5f0a2b6c9d33",
+    "boot_id": "9d1e7c42-3b6a-4f08-a1c5-7e2f0b9d4a61",
+    "hostname": "web-1",
+    "os": {
+      "family": "linux",
+      "distro": "debian",
+      "version": "13",
+      "kernel": "6.12.0",
+      "arch": "x86_64"
+    },
+    "addresses": [
+      "10.0.4.21"
+    ],
+    "tags": {
+      "host_id_source": "/etc/machine-id"
+    }
+  },
+  "findings": [
+    {
+      "event_id": "0193a1c2-8b31-7c08-8a17-3d5b9c0e2f00",
+      "finding_key": "vm|vm.new|11111111-2222-4333-8444-555555555555",
+      "kind": "vm.new",
+      "severity": "medium",
+      "state": "open",
+      "observed_at": "2026-10-31T09:05:00.104Z",
+      "first_seen_at": "2026-10-31T09:05:00.104Z",
+      "occurrences": 1,
+      "title": "KVM guest: vm.new",
+      "subject": {
+        "type": "virtual-machine",
+        "key": {
+          "uuid": "11111111-2222-4333-8444-555555555555",
+          "name": "guest"
+        }
+      },
+      "after": {
+        "uuid": "11111111-2222-4333-8444-555555555555",
+        "name": "guest",
+        "state": "running",
+        "configuration": {},
+        "persistent_configuration": null
+      },
+      "rule": "vm.new"
+    },
+    {
+      "event_id": "0193a1c2-8b31-7c08-8a17-3d5b9c0e2f01",
+      "finding_key": "vm|vm.removed|11111111-2222-4333-8444-555555555555",
+      "kind": "vm.removed",
+      "severity": "medium",
+      "state": "open",
+      "observed_at": "2026-10-31T09:05:00.104Z",
+      "first_seen_at": "2026-10-31T09:05:00.104Z",
+      "occurrences": 1,
+      "title": "KVM guest: vm.removed",
+      "subject": {
+        "type": "virtual-machine",
+        "key": {
+          "uuid": "11111111-2222-4333-8444-555555555555",
+          "name": "guest"
+        }
+      },
+      "after": {
+        "uuid": "11111111-2222-4333-8444-555555555555",
+        "name": "guest",
+        "state": "running",
+        "configuration": {},
+        "persistent_configuration": null
+      },
+      "rule": "vm.removed"
+    },
+    {
+      "event_id": "0193a1c2-8b31-7c08-8a17-3d5b9c0e2f02",
+      "finding_key": "vm|vm.state_changed|11111111-2222-4333-8444-555555555555",
+      "kind": "vm.state_changed",
+      "severity": "medium",
+      "state": "open",
+      "observed_at": "2026-10-31T09:05:00.104Z",
+      "first_seen_at": "2026-10-31T09:05:00.104Z",
+      "occurrences": 1,
+      "title": "KVM guest: vm.state_changed",
+      "subject": {
+        "type": "virtual-machine",
+        "key": {
+          "uuid": "11111111-2222-4333-8444-555555555555",
+          "name": "guest"
+        }
+      },
+      "after": {
+        "uuid": "11111111-2222-4333-8444-555555555555",
+        "name": "guest",
+        "state": "running",
+        "configuration": {},
+        "persistent_configuration": null
+      },
+      "rule": "vm.state_changed"
+    },
+    {
+      "event_id": "0193a1c2-8b31-7c08-8a17-3d5b9c0e2f03",
+      "finding_key": "vm|vm.configuration_changed|11111111-2222-4333-8444-555555555555",
+      "kind": "vm.configuration_changed",
+      "severity": "medium",
+      "state": "open",
+      "observed_at": "2026-10-31T09:05:00.104Z",
+      "first_seen_at": "2026-10-31T09:05:00.104Z",
+      "occurrences": 1,
+      "title": "KVM guest: vm.configuration_changed",
+      "subject": {
+        "type": "virtual-machine",
+        "key": {
+          "uuid": "11111111-2222-4333-8444-555555555555",
+          "name": "guest"
+        }
+      },
+      "after": {
+        "uuid": "11111111-2222-4333-8444-555555555555",
+        "name": "guest",
+        "state": "running",
+        "configuration": {},
+        "persistent_configuration": null
+      },
+      "rule": "vm.configuration_changed"
+    },
+    {
+      "event_id": "0193a1c2-8b31-7c08-8a17-3d5b9c0e2f04",
+      "finding_key": "vm|vm.isolation_disabled|11111111-2222-4333-8444-555555555555",
+      "kind": "vm.isolation_disabled",
+      "severity": "medium",
+      "state": "open",
+      "observed_at": "2026-10-31T09:05:00.104Z",
+      "first_seen_at": "2026-10-31T09:05:00.104Z",
+      "occurrences": 1,
+      "title": "KVM guest: vm.isolation_disabled",
+      "subject": {
+        "type": "virtual-machine",
+        "key": {
+          "uuid": "11111111-2222-4333-8444-555555555555",
+          "name": "guest"
+        }
+      },
+      "after": {
+        "uuid": "11111111-2222-4333-8444-555555555555",
+        "name": "guest",
+        "state": "running",
+        "configuration": {},
+        "persistent_configuration": null
+      },
+      "rule": "vm.isolation_disabled"
+    },
+    {
+      "event_id": "0193a1c2-8b31-7c08-8a17-3d5b9c0e2f05",
+      "finding_key": "vm|vm.host_filesystem|11111111-2222-4333-8444-555555555555",
+      "kind": "vm.host_filesystem",
+      "severity": "medium",
+      "state": "open",
+      "observed_at": "2026-10-31T09:05:00.104Z",
+      "first_seen_at": "2026-10-31T09:05:00.104Z",
+      "occurrences": 1,
+      "title": "KVM guest: vm.host_filesystem",
+      "subject": {
+        "type": "virtual-machine",
+        "key": {
+          "uuid": "11111111-2222-4333-8444-555555555555",
+          "name": "guest"
+        }
+      },
+      "after": {
+        "uuid": "11111111-2222-4333-8444-555555555555",
+        "name": "guest",
+        "state": "running",
+        "configuration": {},
+        "persistent_configuration": null
+      },
+      "rule": "vm.host_filesystem"
+    },
+    {
+      "event_id": "0193a1c2-8b31-7c08-8a17-3d5b9c0e2f06",
+      "finding_key": "vm|vm.console_exposed|11111111-2222-4333-8444-555555555555",
+      "kind": "vm.console_exposed",
+      "severity": "medium",
+      "state": "open",
+      "observed_at": "2026-10-31T09:05:00.104Z",
+      "first_seen_at": "2026-10-31T09:05:00.104Z",
+      "occurrences": 1,
+      "title": "KVM guest: vm.console_exposed",
+      "subject": {
+        "type": "virtual-machine",
+        "key": {
+          "uuid": "11111111-2222-4333-8444-555555555555",
+          "name": "guest"
+        }
+      },
+      "after": {
+        "uuid": "11111111-2222-4333-8444-555555555555",
+        "name": "guest",
+        "state": "running",
+        "configuration": {},
+        "persistent_configuration": null
+      },
+      "rule": "vm.console_exposed"
+    },
+    {
+      "event_id": "0193a1c2-8b31-7c08-8a17-3d5b9c0e2f07",
+      "finding_key": "vm|vm.host_device|11111111-2222-4333-8444-555555555555",
+      "kind": "vm.host_device",
+      "severity": "medium",
+      "state": "open",
+      "observed_at": "2026-10-31T09:05:00.104Z",
+      "first_seen_at": "2026-10-31T09:05:00.104Z",
+      "occurrences": 1,
+      "title": "KVM guest: vm.host_device",
+      "subject": {
+        "type": "virtual-machine",
+        "key": {
+          "uuid": "11111111-2222-4333-8444-555555555555",
+          "name": "guest"
+        }
+      },
+      "after": {
+        "uuid": "11111111-2222-4333-8444-555555555555",
+        "name": "guest",
+        "state": "running",
+        "configuration": {},
+        "persistent_configuration": null
+      },
+      "rule": "vm.host_device"
+    }
+  ]
+}

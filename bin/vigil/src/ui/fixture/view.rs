@@ -47,6 +47,8 @@ pub fn view() -> View {
     );
     view.readings
         .put("files", Reading::Taken(vigil_files::fixture::files()));
+    view.readings
+        .put("kvm", Reading::Taken(vigil_kvm::fixture::kvm()));
     view.found.findings = vec![
         finding("A new listening port on 0.0.0.0:4444", Severity::Critical),
         finding("A user logged in from a new address", Severity::Low),

@@ -2,6 +2,7 @@
 /etc/vigil/collectors/containers.yaml
 /etc/vigil/collectors/files.yaml
 /etc/vigil/collectors/firewall.yaml
+/etc/vigil/collectors/kvm.yaml
 /etc/vigil/collectors/launches.yaml
 /etc/vigil/collectors/network.yaml
 /etc/vigil/collectors/persistence.yaml

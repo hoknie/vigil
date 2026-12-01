@@ -37,12 +37,14 @@ cp -a %{vigil_stage}/. %{buildroot}/
 %attr(0755,root,root) /usr/bin/vigil
 %attr(0755,root,root) /usr/sbin/vigil-audit-plugin
 %attr(0755,root,root) /usr/sbin/vigil-container-dump
+%attr(0755,root,root) /usr/sbin/vigil-kvm-dump
 %dir %attr(0700,root,root) /etc/vigil
 %config(noreplace) %attr(0600,root,root) /etc/vigil/vigil.yaml
 %dir %attr(0700,root,root) /etc/vigil/collectors
 %config(noreplace) %attr(0600,root,root) /etc/vigil/collectors/containers.yaml
 %config(noreplace) %attr(0600,root,root) /etc/vigil/collectors/files.yaml
 %config(noreplace) %attr(0600,root,root) /etc/vigil/collectors/firewall.yaml
+%config(noreplace) %attr(0600,root,root) /etc/vigil/collectors/kvm.yaml
 %config(noreplace) %attr(0600,root,root) /etc/vigil/collectors/launches.yaml
 %config(noreplace) %attr(0600,root,root) /etc/vigil/collectors/network.yaml
 %config(noreplace) %attr(0600,root,root) /etc/vigil/collectors/persistence.yaml
@@ -63,10 +65,13 @@ cp -a %{vigil_stage}/. %{buildroot}/
 %attr(0644,root,root) /usr/lib/systemd/system/vigil-firewall.timer
 %attr(0644,root,root) /usr/lib/systemd/system/vigil-containers.service
 %attr(0644,root,root) /usr/lib/systemd/system/vigil-containers.timer
+%attr(0644,root,root) /usr/lib/systemd/system/vigil-kvm.service
+%attr(0644,root,root) /usr/lib/systemd/system/vigil-kvm.timer
 %attr(0644,root,root) /usr/lib/tmpfiles.d/vigil.conf
 %dir %attr(0700,root,root) /var/lib/vigil
 %dir %attr(0700,root,root) /var/lib/vigil/firewall
 %dir %attr(0700,root,root) /var/lib/vigil/containers
+%dir %attr(0700,root,root) /var/lib/vigil/kvm
 %dir %attr(0700,root,root) /var/log/vigil
 %dir %attr(0755,root,root) /usr/share/doc/vigil
 %doc %attr(0644,root,root) /usr/share/doc/vigil/README.md
@@ -102,7 +107,7 @@ load_audit() {
 if [ -x /usr/bin/systemd-tmpfiles ]; then
     /usr/bin/systemd-tmpfiles --create /usr/lib/tmpfiles.d/vigil.conf >/dev/null 2>&1 || true
 fi
-for directory in /run/vigil /var/lib/vigil /var/lib/vigil/firewall /var/lib/vigil/containers /var/log/vigil; do
+for directory in /run/vigil /var/lib/vigil /var/lib/vigil/firewall /var/lib/vigil/containers /var/lib/vigil/kvm /var/log/vigil; do
     [ -d "$directory" ] || mkdir -p "$directory"
     chmod 0700 "$directory"
 done
@@ -117,7 +122,7 @@ echo
 load_audit
 
 if [ "$1" -eq 1 ]; then
-    for collector in firewall containers-engines; do
+    for collector in firewall containers-engines kvm; do
         enable_collector "$collector"
     done
     if [ "$systemd" = no ]; then
@@ -167,8 +172,8 @@ fi
 
 %preun
 if [ "$1" -eq 0 ] && [ -d /run/systemd/system ]; then
-    systemctl --no-reload disable vigild.service vigil-firewall.timer vigil-containers.timer >/dev/null 2>&1 || true
-    systemctl stop vigild.service vigil-firewall.timer vigil-containers.timer >/dev/null 2>&1 || true
+    systemctl --no-reload disable vigild.service vigil-firewall.timer vigil-containers.timer vigil-kvm.timer >/dev/null 2>&1 || true
+    systemctl stop vigild.service vigil-firewall.timer vigil-containers.timer vigil-kvm.timer >/dev/null 2>&1 || true
 fi
 
 %postun

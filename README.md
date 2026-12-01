@@ -82,3 +82,28 @@ cargo run --bin vigil -- capture                        # print info for a scrip
 
 ## Findings screen
 ![findings screen](https://github.com/hoknie/vigil/blob/main/docs/assets/preview-2.png?raw=true)
+
+### KVM virtual machines (Linux)
+
+Vigil can monitor KVM guests managed by local system libvirt alongside Docker and Podman.
+Install the distribution's `virsh` client (`libvirt-clients` on Debian/Ubuntu, `libvirt-client`
+on Fedora/RHEL). The package ships `vigil-kvm.service` and `vigil-kvm.timer`; the daemon starts
+its timer. After updating an existing installation:
+
+```sh
+sudo systemctl daemon-reload
+sudo systemctl start vigil-kvm.timer
+```
+
+The `kvm` collector is configured in `/etc/vigil/collectors/kvm.yaml`. The `virtualization` section (key `7`) groups `host`, `docker`, `podman` and `kvm`.
+KVM has lists for guests, virtual networks, storage pools, volumes, guest disks, interfaces,
+shared filesystems, host devices and consoles. Unattached networks and volumes are included.
+Guest names, UUIDs, states, current and persistent configurations are available in the details.
+Inactive pools explicitly mark their volume inventory as unread. Findings report machine creation/removal, state/configuration changes, explicitly
+disabled security labels, shared host directories, device passthrough and network VNC/SPICE
+listeners (authentication is unknown from read-only XML). Host SASL/TLS authentication is outside this check.
+
+The helper uses `virsh --readonly --connect qemu:///system`; it changes no guests. Missing
+virsh is reported as unavailable. Failed or stale dumps are reported as degraded, and do not
+become an empty inventory. Session libvirt connections and unmanaged QEMU processes are outside
+this collector's scope. To stop the helper: `sudo systemctl mask --now vigil-kvm.timer`.

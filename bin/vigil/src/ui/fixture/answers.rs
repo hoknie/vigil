@@ -40,6 +40,7 @@ pub fn watching() -> AgentStatus {
         collector("resources", 60, 5, 0),
         collector("containers", 60, 3, 0),
         collector("containers-engines", 120, 31, 0),
+        collector("kvm", 120, 9, 0),
         collector_limited("files", 300, NOT_OPENED),
         collector_off(),
     ];

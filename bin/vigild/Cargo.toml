@@ -35,3 +35,4 @@ sha2.workspace = true
 
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"
+vigil-kvm = { path = "../../crates/collectors/vigil-kvm" }

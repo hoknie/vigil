@@ -109,6 +109,11 @@
       "file": "accept/the-previous-major.json",
       "expect": "accept",
       "why": "the other half of the N and N-1 rule: the whole previous MAJOR is accepted"
+    },
+    {
+      "file": "accept/kvm.json",
+      "expect": "accept",
+      "why": "KVM lifecycle and security findings added in 1.11"
     }
   ],
   "rejected_by": {

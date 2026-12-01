@@ -114,7 +114,7 @@ fn a_finding_about_a_container_opens_the_row_about_the_container_it_names() {
 
     press(&mut app, KeyCode::Char('o'));
 
-    assert_eq!(app.nav.at(), screen("containers"));
+    assert_eq!(app.nav.at(), screen("virtualization"));
     let page = drawn_at(&app, 120, 30);
     assert!(
         page.lines()
@@ -169,7 +169,7 @@ fn what_a_script_is_given_carries_both_readings_of_the_section_without_a_key_bei
 
 #[test]
 fn the_key_that_puts_a_list_in_order_is_offered_on_the_new_sections_too() {
-    for screen in [screen("system"), screen("containers")] {
+    for screen in [screen("system"), screen("virtualization")] {
         let mut app = app();
         into(&mut app, screen, 80, 30);
 

@@ -7,7 +7,7 @@ use crate::ui::{Level, Reading};
 
 fn on_the_containers() -> App {
     let mut app = app();
-    press(&mut app, number(screen("containers")));
+    press(&mut app, number(screen("virtualization")));
     drawn_at(&app, 120, 30);
     app
 }
@@ -145,7 +145,7 @@ fn the_lists_of_an_engine_are_drawn_whatever_list_of_the_host_the_cursor_was_on(
         "the host group has one list, and the engines' lists are judged against their own \
          reading and not against the reading of the list the cursor happens to be on"
     );
-    assert_eq!(app.every_shown_pane().len(), 15);
+    assert_eq!(app.every_shown_pane().len(), 24);
 }
 
 #[test]
@@ -175,7 +175,7 @@ fn a_list_the_engine_did_not_answer_for_says_so_where_the_table_would_be() {
 #[test]
 fn every_list_of_a_merged_section_is_judged_against_its_own_reading_whatever_list_is_open() {
     let view = crate::ui::fixture::view();
-    let section = crate::ui::holding("containers").expect("the containers screen");
+    let section = crate::ui::holding("virtualization").expect("the containers screen");
     let search = crate::ui::Search::default();
     let mut buffer = ratatui::buffer::Buffer::empty(ratatui::layout::Rect::new(0, 0, 120, 24));
 
@@ -211,4 +211,25 @@ fn every_list_of_a_merged_section_is_judged_against_its_own_reading_whatever_lis
         "the list open is the host's, which reads /proc; docker's lists read the engines and \
          are drawn for docker whatever the open list reads: {page}"
     );
+}
+
+#[test]
+fn kvm_guests_and_resources_are_opened_inside_virtualization() {
+    for (list, expected) in [
+        ("guests", "guest"),
+        ("networks", "default"),
+        ("pools", "images"),
+        ("volumes", "unused.qcow2"),
+        ("disks", "vda"),
+        ("interfaces", "default"),
+        ("filesystems", "shared"),
+        ("devices", "pci"),
+        ("consoles", "vnc"),
+    ] {
+        let mut app = on_the_containers();
+        onto(&mut app, "kvm", list);
+        assert_eq!(app.nav.at().name(), "virtualization");
+        let page = drawn_at(&app, 120, 30);
+        assert!(page.contains(expected), "{list}: {page}");
+    }
 }

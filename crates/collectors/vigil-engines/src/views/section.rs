@@ -7,15 +7,15 @@ pub struct WhatTheEnginesHold;
 
 impl Section for WhatTheEnginesHold {
     fn name(&self) -> &'static str {
-        "containers"
+        "virtualization"
     }
 
     fn title(&self) -> &'static str {
-        "What is running in containers"
+        "Virtualization"
     }
 
     fn holds(&self) -> &'static str {
-        "what runs in containers"
+        "containers and guests"
     }
 
     fn panes(&self) -> Vec<Box<dyn Pane>> {

@@ -1,0 +1,6 @@
+# KVM guests managed by the system libvirt daemon. Linux only.
+# Install libvirt's virsh client and enable vigil-kvm.timer to produce readings.
+# Remove this block or set enabled: false to stop monitoring KVM.
+kvm:
+  # Read interval; the helper timer writes every 120 seconds.
+  schedule: 120

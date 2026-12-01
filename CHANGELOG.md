@@ -4,11 +4,24 @@ Every notable change of vigil. Sections are written by `env/scripts/changelog.sh
 Conventional Commits between release tags; the release on GitHub carries the section of its tag.
 The versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.3.1] - 2026-12-01
+
+### Other
+
+- **ci:** Close warnings ([d228336](https://github.com/hoknie/vigil/commit/d2283367f5900f57fc663a5ae03e44c2c1a46e6e))
+- **build:** Added tap ([4f3928c](https://github.com/hoknie/vigil/commit/4f3928ca5ccafa8d53a8f72e7f9d6612b688ec3d))
+
+[Full diff](https://github.com/hoknie/vigil/compare/v1.3.0...v1.3.1)
+
 ## [1.3.0] - 2026-11-22
 
 ### Features
 
 - Added limited mode ([2770e10](https://github.com/hoknie/vigil/commit/2770e107746ebd0f9577c786665162936284a824))
+
+### Other
+
+- Bump release ([ff7cf3d](https://github.com/hoknie/vigil/commit/ff7cf3d3fc38428fcacc9a0791a84e99bf68c556))
 
 [Full diff](https://github.com/hoknie/vigil/compare/v1.2.0...v1.3.0)
 
@@ -18,7 +31,43 @@ The versions follow [Semantic Versioning](https://semver.org/).
 
 - Added run without sudo and homebrew pack ([8d0dddd](https://github.com/hoknie/vigil/commit/8d0dddd50e273eb02c84199e41c1d59420a0c0d9))
 
+### Other
+
+- **build:** Fix homebrew build ([9116fb6](https://github.com/hoknie/vigil/commit/9116fb6e8d11465708d0346c86dfd5e38fe55a8f))
+- **build:** Fix macos build ([b65f238](https://github.com/hoknie/vigil/commit/b65f2382c4920f9c99a387cab4ccbbcb62fbba70))
+- **tests:** Fix crash test ([de4d311](https://github.com/hoknie/vigil/commit/de4d311ded547f52a213f75f8048f5bf7613ab56))
+- **build:** Bump version ([375ba28](https://github.com/hoknie/vigil/commit/375ba2854d691122d41056d02216ff2f28889821))
+
 [Full diff](https://github.com/hoknie/vigil/compare/v1.1.0...v1.2.0)
+
+## [1.1.0] - 2026-10-31
+
+### Features
+
+- The dependency graph carries no async runtime ([7b2e2f5](https://github.com/hoknie/vigil/commit/7b2e2f5fef2fd89ea892f6c5d1207653ea37dae8))
+- The resources collector reads processor busyness over 15 minutes and available memory ([c43b071](https://github.com/hoknie/vigil/commit/c43b07157fd2b562c160bc9350fe4bbe88600337))
+- Documents carry the host's addresses and fqdn ([80a3cfb](https://github.com/hoknie/vigil/commit/80a3cfb6ffbb35118945faced2a1994cdfa0e4be))
+- Updated justice ([7fccd61](https://github.com/hoknie/vigil/commit/7fccd61cde433d49b1227ff5cc7f7425c9c1d738))
+- **GH-44:** Updated findings, sudo actions, secrets clean (#47) ([5dce2ee](https://github.com/hoknie/vigil/commit/5dce2eecce8444c89b71e95ae741da115b4aecc2))
+- **GH-43:** Updated state and loops (#46) ([96b673d](https://github.com/hoknie/vigil/commit/96b673d0e8f6733fa1ecdaa9bdbe8d6971af36c5))
+- **GH-41:** Added wild mute for findings (#45) ([4eb42c5](https://github.com/hoknie/vigil/commit/4eb42c5f690045e374ade0dec5cfda04b14ef50d))
+
+### Fixes
+
+- The engine dump is called stale by the period the dumps show ([97c249d](https://github.com/hoknie/vigil/commit/97c249de7e780d5d379ebaa29c7d4c7b2736f301))
+- The ndjson reporter file is owner-only whatever the umask ([e1220bd](https://github.com/hoknie/vigil/commit/e1220bd598893aa7ac2967b185b0a68451b58fe4))
+
+### Dependencies
+
+- Bump rustix in the cargo-minor-and-patch group (#37) ([643940b](https://github.com/hoknie/vigil/commit/643940b1c313ca898fe7bec66abf1d391459920b))
+
+### Other
+
+- **docs:** Crate readmes share one plain layout ([ed32e2e](https://github.com/hoknie/vigil/commit/ed32e2ee1a390d37dcd04b3beefddd79429c8e71))
+- **build:** Updated macos ver in release ([8ca3523](https://github.com/hoknie/vigil/commit/8ca3523a81347f116a51313a01f3aab421dc4da7))
+-  fix: the launch card shows the audit id and no longer calls an unseen path missing ([9bfeee8](https://github.com/hoknie/vigil/commit/9bfeee89e1f5a85d42718c9ba1fec7d22d49d52b))
+
+[Full diff](https://github.com/hoknie/vigil/compare/v1.0.10...v1.1.0)
 
 ## [1.0.10] - 2026-09-19
 

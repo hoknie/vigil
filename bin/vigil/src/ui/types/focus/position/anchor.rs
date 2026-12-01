@@ -94,7 +94,7 @@ mod tests {
             ("resource|disk|/var", "system"),
             ("file|/etc/hosts", "system"),
             ("directory|/usr/bin", "system"),
-            ("container|privileged|3ab1", "containers"),
+            ("container|privileged|3ab1", "virtualization"),
         ] {
             assert_eq!(onto(key).screen, screen(named), "{key}");
         }
