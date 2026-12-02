@@ -18,7 +18,7 @@ pub fn ask(program: &Path, arguments: &[&str]) -> Result<String, String> {
         .stdout(Stdio::piped())
         .stderr(Stdio::null())
         .spawn()
-        .map_err(|_| "could not start virsh".to_string())?;
+        .map_err(|error| format!("could not start virsh: {error}"))?;
     let output = child.stdout.take().ok_or("virsh has no output pipe")?;
     let (sender, receiver) = mpsc::channel();
     let reader = std::thread::spawn(move || {
