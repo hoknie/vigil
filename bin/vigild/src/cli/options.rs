@@ -62,6 +62,9 @@ file, and the line above says why."
     #[command(about = "Switch one collector on or off in the configuration, and on this host")]
     Collector(Collector),
 
+    #[command(about = "Test the console socket and collect a diagnostic report")]
+    Diag(crate::diag::Options),
+
     #[command(hide = true)]
     Suppress {
         #[arg(trailing_var_arg = true, allow_hyphen_values = true)]

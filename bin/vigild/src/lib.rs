@@ -5,6 +5,7 @@ mod budget;
 mod cli;
 mod collector;
 mod config;
+mod diag;
 mod files;
 mod helpers;
 mod identity;

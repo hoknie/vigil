@@ -4,7 +4,20 @@ Every notable change of vigil. Sections are written by `env/scripts/changelog.sh
 Conventional Commits between release tags; the release on GitHub carries the section of its tag.
 The versions follow [Semantic Versioning](https://semver.org/).
 
-## [1.3.1] - 2026-12-01
+## [Unreleased]
+
+### Features
+
+- Fixed ETXTBSY for linux ([a092e10](https://github.com/hoknie/vigil/commit/a092e104d41ba1884a2620de337c7f731511a5e6))
+
+[Full diff](https://github.com/hoknie/vigil/compare/v1.3.1...HEAD)
+
+## [1.3.1] - 2026-12-02
+
+### Features
+
+- Updated test ([bb265be](https://github.com/hoknie/vigil/commit/bb265be9f6dde32e4e6a458ea082029f407175f4))
+- Added kvm ([48920ae](https://github.com/hoknie/vigil/commit/48920aebafb44c89dbe6c12afc1e9fd8306e5074))
 
 ### Other
 

@@ -183,3 +183,44 @@ fn the_help_of_configure_names_both_places_of_a_mac() {
         assert!(line.chars().count() <= 100, "{line}");
     }
 }
+
+#[test]
+fn diagnostics_can_name_the_socket_and_save_a_repeated_machine_readable_report() {
+    let asked = parse(&[
+        "diag",
+        "--socket",
+        "/tmp/v.sock",
+        "--config",
+        "/tmp/v.yaml",
+        "--repeat",
+        "5",
+        "--timeout",
+        "10",
+        "--json",
+        "--output",
+        "/tmp/diag.json",
+        "--no-color",
+    ])
+    .unwrap();
+    let Some(Command::Diag(options)) = asked.command else {
+        panic!("diag command");
+    };
+    assert_eq!(options.socket.as_deref(), Some("/tmp/v.sock"));
+    assert_eq!(options.config.as_deref(), Some("/tmp/v.yaml"));
+    assert_eq!(options.repeat, 5);
+    assert_eq!(options.timeout, 10);
+    assert!(options.json);
+    assert!(options.no_color);
+    assert_eq!(
+        options.output.unwrap(),
+        std::path::PathBuf::from("/tmp/diag.json")
+    );
+    for arguments in [
+        vec!["diag", "--repeat", "0"],
+        vec!["diag", "--repeat", "21"],
+        vec!["diag", "--timeout", "0"],
+        vec!["diag", "--timeout", "31"],
+    ] {
+        assert!(parse(&arguments).is_err());
+    }
+}

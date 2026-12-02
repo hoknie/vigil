@@ -20,6 +20,14 @@ pub fn start(arguments: impl IntoIterator<Item = String>) -> ExitCode {
     };
 
     match (cli.command, cli.config) {
+        (Some(Command::Diag(options)), _) => match crate::diag::run(&options) {
+            Ok(true) => ExitCode::SUCCESS,
+            Ok(false) => ExitCode::FAILURE,
+            Err(error) => {
+                eprintln!("vigild diag: {error}");
+                ExitCode::FAILURE
+            }
+        },
         (Some(Command::Configure(options)), _) => match wizard::configure(&options.into()) {
             Ok(said) => {
                 eprintln!("vigild configure: {said}");
