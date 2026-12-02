@@ -100,6 +100,8 @@ fn a_diagnostic_round_reads_each_snapshot_and_the_same_batches_as_the_console_wi
         timeout: 1,
         json: true,
         no_color: false,
+        journal_lines: 200,
+        no_journal: true,
         output: None,
     });
     assert!(report.passed(), "{}", report.text());
@@ -138,6 +140,8 @@ fn a_missing_socket_is_a_connect_failure_and_does_not_attempt_other_queries() {
         timeout: 1,
         json: false,
         no_color: false,
+        journal_lines: 200,
+        no_journal: true,
         output: None,
     });
     assert!(!report.passed());
@@ -305,6 +309,8 @@ fn a_later_success_does_not_erase_an_intermittent_failure() {
         timeout: 1,
         json: true,
         no_color: false,
+        journal_lines: 200,
+        no_journal: true,
         output: None,
     });
     assert!(!report.passed());

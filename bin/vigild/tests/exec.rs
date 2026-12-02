@@ -11,6 +11,8 @@ const THE_ACCOUNTS_PLACE: &str = "bin/vigild/src/accounts/tools.rs";
 
 const THE_UNITS_PLACE: &str = "bin/vigild/src/units/systemctl.rs";
 
+const THE_DIAGNOSTIC_PLACE: &str = "bin/vigild/src/diag/journal.rs";
+
 fn sources() -> Vec<(String, String)> {
     let mut read = Vec::new();
     for tree in [
@@ -47,7 +49,7 @@ fn walk(at: &Path, into: &mut Vec<(String, String)>) {
 }
 
 #[test]
-fn the_four_places_that_start_a_program_are_the_operators_command_the_kill_the_account_change_and_the_unit_it_asked_for()
+fn the_five_places_that_start_a_program_are_the_operators_command_the_kill_the_account_change_the_unit_and_the_diagnostic_journal_it_asked_for()
  {
     let mut starts: Vec<String> = Vec::new();
 
@@ -63,18 +65,19 @@ fn the_four_places_that_start_a_program_are_the_operators_command_the_kill_the_a
         THE_OTHER_PLACE.to_string(),
         THE_ACCOUNTS_PLACE.to_string(),
         THE_UNITS_PLACE.to_string(),
+        THE_DIAGNOSTIC_PLACE.to_string(),
     ];
     expected.sort();
 
     assert_eq!(
         starts, expected,
-        "this daemon watches a host it does not touch, and it starts a program in four \
+        "this daemon watches a host it does not touch, and it starts a program in five \
          places, each of them an operator's own instruction arriving at the front door: \
          `vigild collector <name> enable`, the kill a person confirmed at the console after \
          switching killing on in vigil.yaml, the change to an account a person saved at the \
          console after switching accounts on, and the systemctl a person asked for on the \
-         startup screen after switching units on. The second and the third were added on \
-         2026-09-14 and the fourth on 2026-09-16, each with the trade-off stated. A fifth place is a path from a \
+         startup screen after switching units on, and the read-only journalctl explicitly \
+         requested by running vigild diag. An additional place is a path from a \
          reading, a rule or an unasked-for message to execution on the host, and that is the \
          failure the contract has no reverse channel for"
     );
@@ -97,6 +100,7 @@ fn the_watching_loop_and_the_rules_reach_none_of_them() {
             "tools::",
             "units::",
             "systemctl::",
+            "diag::",
         ] {
             assert!(
                 !text.contains(how),
@@ -105,6 +109,22 @@ fn the_watching_loop_and_the_rules_reach_none_of_them() {
             );
         }
     }
+}
+
+#[test]
+fn journal_collection_is_reached_only_from_the_explicit_diagnostic_command() {
+    let callers: Vec<String> = sources()
+        .into_iter()
+        .filter(|(_, text)| text.contains("journal::collect("))
+        .map(|(name, _)| name)
+        .collect();
+    assert_eq!(callers, vec!["bin/vigild/src/diag/run.rs"]);
+    let text = fs::read_to_string(workspace().join(THE_DIAGNOSTIC_PLACE)).unwrap();
+    assert!(text.contains("/usr/bin/journalctl"));
+    assert!(text.contains("/bin/journalctl"));
+    assert!(text.contains("--unit=vigild.service"));
+    assert!(text.contains("--no-pager"));
+    assert!(!text.contains("/bin/sh"));
 }
 
 #[test]

@@ -30,6 +30,12 @@ pub struct Options {
     #[arg(long, help = "Disable colored diagnostic output")]
     pub no_color: bool,
 
+    #[arg(long, default_value_t = 200, value_parser = clap::value_parser!(u16).range(1..=1000), help = "Recent vigild journal entries to collect on Linux (1-1000)")]
+    pub journal_lines: u16,
+
+    #[arg(long, help = "Skip collecting the service journal")]
+    pub no_journal: bool,
+
     #[arg(
         long,
         value_name = "PATH",

@@ -6,6 +6,8 @@ use std::path::Path;
 
 use serde::Serialize;
 
+use super::journal::Journal;
+
 #[derive(Debug, Serialize)]
 pub struct Report {
     pub format_version: u32,
@@ -20,6 +22,7 @@ pub struct Report {
     pub environment: BTreeMap<String, String>,
     pub agent: Option<Agent>,
     pub probes: Vec<Probe>,
+    pub journal: Journal,
     pub warnings: Vec<String>,
     pub next_steps: Vec<String>,
 }
@@ -85,15 +88,19 @@ impl Report {
     }
 
     fn render(&self, color: bool) -> String {
+        let rule = "─".repeat(72);
         let mut lines = vec![
+            rule.clone(),
             format!("vigild diag {} — {}", self.version, self.collected_at),
             format!("{} / {} / uid {}", self.os, self.arch, self.uid),
+            rule.clone(),
             format!("Configuration: {}", self.configuration),
             format!("Socket: {}", self.socket),
             format!(
                 "I/O deadline: {}s; maximum response: 64 MiB",
                 self.timeout_seconds
             ),
+            rule.clone(),
         ];
         for (key, value) in &self.environment {
             lines.push(format!("{key}: {value}"));
@@ -114,6 +121,7 @@ impl Report {
                 ));
             }
         }
+        lines.push(rule.clone());
         for probe in &self.probes {
             lines.push(format!(
                 "{} round {} / {}: {:.2} ms (connect {:.2}, send {:.2})",
@@ -129,9 +137,14 @@ impl Report {
                 probe.send_ms
             ));
             for reply in &probe.replies {
+                let label = if color {
+                    format!("\x1b[1m{}:\x1b[0m", reply.query)
+                } else {
+                    format!("{}:", reply.query)
+                };
                 lines.push(format!(
-                    "  {}: {} bytes, read {:.2} ms, decode {:.2} ms",
-                    reply.query, reply.bytes, reply.read_ms, reply.decode_ms
+                    "  {} {} bytes, read {:.2} ms, decode {:.2} ms",
+                    label, reply.bytes, reply.read_ms, reply.decode_ms
                 ));
             }
             if let Some(failure) = &probe.failure {
@@ -145,6 +158,23 @@ impl Report {
                     failure.timed_out
                 ));
             }
+        }
+        lines.push(rule);
+        lines.push(format!(
+            "Journal: {} — {} (last {} entries, {:.2} ms)",
+            self.journal.unit,
+            self.journal.status,
+            self.journal.lines_requested,
+            self.journal.elapsed_ms
+        ));
+        for line in self.journal.output.lines() {
+            lines.push(format!("  | {line}"));
+        }
+        for line in self.journal.stderr.lines() {
+            lines.push(format!("  journalctl stderr: {line}"));
+        }
+        if let Some(error) = &self.journal.error {
+            lines.push(format!("  journalctl: {error}"));
         }
         for warning in &self.warnings {
             lines.push(format!("WARN: {warning}"));
@@ -162,18 +192,31 @@ impl Report {
         }
         if color {
             for line in &mut lines {
-                for (prefix, ansi) in [
+                if line.starts_with(' ') || line.is_empty() {
+                    continue;
+                }
+                let (length, ansi) = if line.starts_with('─') {
+                    (line.len(), "2;36")
+                } else if line.starts_with("vigild diag ") {
+                    (line.len(), "1;96")
+                } else if let Some((prefix, ansi)) = [
                     ("PASS", "32"),
                     ("FAIL", "31"),
                     ("WARN:", "33"),
                     ("Next:", "36"),
                     ("Result:", if self.passed() { "32" } else { "31" }),
-                ] {
-                    if let Some(rest) = line.strip_prefix(prefix) {
-                        *line = format!("\x1b[{ansi}m{prefix}\x1b[0m{rest}");
-                        break;
-                    }
-                }
+                ]
+                .into_iter()
+                .find(|(prefix, _)| line.starts_with(prefix))
+                {
+                    (prefix.len(), ansi)
+                } else if let Some(colon) = line.find(':') {
+                    (colon + 1, "1;96")
+                } else {
+                    continue;
+                };
+                let (key, value) = line.split_at(length);
+                *line = format!("\x1b[{ansi}m{key}\x1b[0m{value}");
             }
         }
         lines.push(String::new());

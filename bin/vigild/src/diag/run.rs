@@ -5,10 +5,10 @@ use std::time::Duration;
 use vigil_config::{Installation, Layout};
 use vigil_model::{AgentStatus, CollectorState, Request};
 
-use super::environment;
 use super::options::Options;
 use super::probe::exchange;
 use super::report::{Agent, Collector, Report, save};
+use super::{environment, journal};
 
 pub fn run(options: &Options) -> Result<bool, String> {
     let report = collect(options);
@@ -67,12 +67,13 @@ pub fn collect(options: &Options) -> Report {
         environment: Default::default(),
         agent: None,
         probes: Vec::new(),
+        journal: journal::Journal::pending(options.journal_lines),
         warnings: Vec::new(),
         next_steps: Vec::new(),
     };
     report.environment = environment::collect(Path::new(&report.socket));
     if config.is_err() {
-        report.warnings.push("Configuration could not be loaded; testing the explicit or installation-default socket. No configuration values are included in this report.".into());
+        report.warnings.push("Configuration could not be loaded; testing the explicit or installation-default socket.".into());
     }
     let timeout = Duration::from_secs(u64::from(options.timeout));
     let mut observed = None;
@@ -140,11 +141,18 @@ pub fn collect(options: &Options) -> Report {
     if let Some(agent) = observed {
         record_agent(agent, &mut report);
     }
+    report.journal = journal::collect(options.no_journal, options.journal_lines);
+    if report.journal.error.is_some()
+        || report.journal.truncated
+        || !report.journal.stderr.is_empty()
+    {
+        report.warnings.push("Service journal collection was incomplete; see the journal section for details. Protocol probes are unaffected.".into());
+    }
     if report.passed() {
         report.next_steps.push("No failure reproduced in these rounds. For intermittent errors rerun with --repeat 20 while the UI is failing.".into());
     } else {
         report.next_steps.push("Inspect FAIL entries: stage, query, errno and timeout distinguish connect failures from delayed or invalid replies.".into());
-        report.next_steps.push("On Linux: journalctl -u vigild --since '-10 min' --no-pager; on macOS use the agent log or launchctl print for its service.".into());
+        report.next_steps.push("Inspect the included service journal. If journal access was denied, run vigild diag as the service account or root; on macOS use the agent log.".into());
     }
     report
 }

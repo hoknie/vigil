@@ -57,13 +57,12 @@ jobs:
           esac
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release edit "$TAG" \
-              --title "vigil $TAG" \
               --notes-file "$RUNNER_TEMP/release-notes.md" \
               "${marking[@]}"
             gh release upload "$TAG" --clobber dist/release/*
           else
             gh release create "$TAG" \
-              --title "vigil $TAG" \
+              --title "$TAG" \
               --notes-file "$RUNNER_TEMP/release-notes.md" \
               --verify-tag \
               "${marking[@]}" \

@@ -1,5 +1,6 @@
 mod connect;
 mod environment;
+mod journal;
 mod options;
 mod probe;
 mod report;

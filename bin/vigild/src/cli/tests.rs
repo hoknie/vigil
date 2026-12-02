@@ -200,6 +200,9 @@ fn diagnostics_can_name_the_socket_and_save_a_repeated_machine_readable_report()
         "--output",
         "/tmp/diag.json",
         "--no-color",
+        "--journal-lines",
+        "50",
+        "--no-journal",
     ])
     .unwrap();
     let Some(Command::Diag(options)) = asked.command else {
@@ -211,6 +214,8 @@ fn diagnostics_can_name_the_socket_and_save_a_repeated_machine_readable_report()
     assert_eq!(options.timeout, 10);
     assert!(options.json);
     assert!(options.no_color);
+    assert_eq!(options.journal_lines, 50);
+    assert!(options.no_journal);
     assert_eq!(
         options.output.unwrap(),
         std::path::PathBuf::from("/tmp/diag.json")
@@ -220,6 +225,8 @@ fn diagnostics_can_name_the_socket_and_save_a_repeated_machine_readable_report()
         vec!["diag", "--repeat", "21"],
         vec!["diag", "--timeout", "0"],
         vec!["diag", "--timeout", "31"],
+        vec!["diag", "--journal-lines", "0"],
+        vec!["diag", "--journal-lines", "1001"],
     ] {
         assert!(parse(&arguments).is_err());
     }
