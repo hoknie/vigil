@@ -8,7 +8,9 @@ const MAXIMUM_BYTES: u64 = 2 * 1024 * 1024;
 const TIMEOUT: Duration = Duration::from_secs(10);
 
 pub fn ask(program: &Path, arguments: &[&str]) -> Result<String, String> {
-    let mut child = Command::new(program)
+    let started = Instant::now();
+    let mut command = Command::new(program);
+    command
         .args(["--readonly", "--connect", "qemu:///system"])
         .args(arguments)
         .env_clear()
@@ -16,9 +18,19 @@ pub fn ask(program: &Path, arguments: &[&str]) -> Result<String, String> {
         .env("PATH", "/usr/bin:/bin")
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
-        .stderr(Stdio::null())
-        .spawn()
-        .map_err(|error| format!("could not start virsh: {error}"))?;
+        .stderr(Stdio::null());
+    let mut child = loop {
+        match command.spawn() {
+            Ok(child) => break child,
+            Err(error)
+                if error.kind() == std::io::ErrorKind::ExecutableFileBusy
+                    && started.elapsed() < TIMEOUT =>
+            {
+                std::thread::sleep(Duration::from_millis(10));
+            }
+            Err(error) => return Err(format!("could not start virsh: {error}")),
+        }
+    };
     let output = child.stdout.take().ok_or("virsh has no output pipe")?;
     let (sender, receiver) = mpsc::channel();
     let reader = std::thread::spawn(move || {
@@ -29,7 +41,6 @@ pub fn ask(program: &Path, arguments: &[&str]) -> Result<String, String> {
             .map(|_| bytes);
         let _ = sender.send(result);
     });
-    let started = Instant::now();
     let result = loop {
         match receiver.try_recv() {
             Ok(Ok(bytes)) if bytes.len() as u64 <= MAXIMUM_BYTES => break Ok(bytes),

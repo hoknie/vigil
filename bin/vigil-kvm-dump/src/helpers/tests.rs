@@ -146,3 +146,24 @@ fn malformed_or_duplicated_volume_tables_are_refused() {
     assert!(volume_names("unexpected output").is_err());
     assert!(volume_names(" Name  Path\n ---------\n a     /a\n a     /a\n").is_err());
 }
+
+#[cfg(target_os = "linux")]
+#[test]
+fn a_client_open_for_writing_is_started_after_the_writer_closes_it() {
+    let directory = workspace("busy-client");
+    let executable = program(&directory, "echo ready");
+    let writer = fs::OpenOptions::new()
+        .write(true)
+        .open(&executable)
+        .unwrap();
+    let error = std::process::Command::new(&executable).spawn().unwrap_err();
+    assert_eq!(error.kind(), std::io::ErrorKind::ExecutableFileBusy);
+    let release = std::thread::spawn(move || {
+        std::thread::sleep(std::time::Duration::from_millis(100));
+        drop(writer);
+    });
+    let result = super::command::ask(&executable, &[]);
+    release.join().unwrap();
+    assert_eq!(result.unwrap().trim(), "ready");
+    fs::remove_dir_all(directory).unwrap();
+}
