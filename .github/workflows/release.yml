@@ -78,8 +78,6 @@ jobs:
     env:
       TAG: ${{ github.ref_name }}
       GH_TOKEN: ${{ github.token }}
-      TAP: hoknie/homebrew-vigil
-      TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
     steps:
       - uses: actions/checkout@v7
 
@@ -98,20 +96,8 @@ jobs:
       - name: The formula is an asset of the release
         run: gh release upload "$TAG" --clobber dist/release/vigil.rb
 
-      - name: The formula is committed to the tap
-        run: |
-          if [ -z "$TAP_TOKEN" ]; then
-            echo "::warning::HOMEBREW_TAP_TOKEN is not set, so the formula is an asset of the release and the tap is not updated"
-            exit 0
-          fi
-          git clone --depth 1 "https://x-access-token:${TAP_TOKEN}@github.com/${TAP}.git" "$RUNNER_TEMP/tap"
-          ./env/scripts/homebrew.sh publish "$RUNNER_TEMP/tap"
-          cd "$RUNNER_TEMP/tap"
-          git add Formula/vigil.rb README.md
-          if git diff --cached --quiet; then
-            echo "the tap already holds this formula"
-            exit 0
-          fi
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit --message "vigil ${TAG#v}"
-          git push origin HEAD
+  publish-formula:
+    needs: homebrew
+    uses: ./.github/workflows/homebrew.yml
+    secrets:
+      HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}

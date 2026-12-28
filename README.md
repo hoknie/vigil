@@ -38,7 +38,7 @@ package this host manages and the architecture it runs, checks the download agai
 On a Mac, with Homebrew:
 
 ```bash
-brew install hoknie/vigil/vigil
+brew install hoknie/formula/vigil
 vigild configure
 brew services start vigil
 vigil ui
