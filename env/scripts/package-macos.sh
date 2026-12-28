@@ -36,7 +36,13 @@ WORK=""
 cleanup() { [ -n "$WORK" ] || return 0; rm -rf $WORK; }
 trap cleanup EXIT
 
-[ "$(uname -s)" = Darwin ] || die "a .pkg is built with pkgbuild and productbuild, which only macOS has"
+HOST="$(uname -s)"
+ARCHIVER=tar
+if [ "$HOST" = Linux ]; then ARCHIVER=bsdtar; fi
+
+permissions() {
+    if [ "$HOST" = Linux ]; then stat -c %A "$1"; else stat -f %Sp "$1"; fi
+}
 
 build_binaries() {
     local installed
@@ -114,7 +120,7 @@ stage() {
 
     install -d -m 0755 "$tree/Library/LaunchDaemons"
     for plist in "$ROOT"/packaging/macos/launchd/*.plist; do
-        plutil -lint "$plist" >/dev/null || die "$plist is not a property list launchd can read"
+        python3 -c 'import plistlib, sys; plistlib.load(open(sys.argv[1], "rb"))' "$plist" >/dev/null || die "$plist is not a property list launchd can read"
         install -m 0644 "$plist" "$tree/Library/LaunchDaemons/$(basename "$plist")"
     done
 
@@ -140,6 +146,12 @@ build_pkg() {
     install -d -m 0755 "$scripts"
     install -m 0755 "$ROOT/packaging/macos/scripts/preinstall" "$scripts/preinstall"
     install -m 0755 "$ROOT/packaging/macos/scripts/postinstall" "$scripts/postinstall"
+
+    if [ "$HOST" = Linux ]; then
+        mkdir -p "$OUT"
+        bash "$ROOT/env/scripts/flat-pkg.sh" "$work" "$PKG" "$VERSION" "$IDENTIFIER"
+        return
+    fi
 
     say "pkgbuild"
     pkgbuild \
@@ -189,7 +201,7 @@ build_archive() {
 
     mkdir -p "$OUT"
     rm -f "$ARCHIVE"
-    COPYFILE_DISABLE=1 tar -C "$work" --uid 0 --gid 0 --uname root --gname wheel -cf - "$NAME" \
+    COPYFILE_DISABLE=1 "$ARCHIVER" -C "$work" --uid 0 --gid 0 --uname root --gname wheel -cf - "$NAME" \
         | gzip -9 -n > "$ARCHIVE"
     tar -tzf "$ARCHIVE"
     echo "$ARCHIVE"
@@ -325,9 +337,9 @@ check_scripts() {
     for directory in "$etc" "$etc/collectors" "$etc/suppressions" "$etc/reporters" \
         "$volume$MACOS_STATE" "$volume$MACOS_STATE/firewall" "$volume$MACOS_STATE/containers" \
         "$volume$MACOS_STATE/launches" "$volume$MACOS_LOGS" "$volume$MACOS_RUN"; do
-        verdict "[ \"\$(stat -f %Sp '$directory')\" = drwx------ ]" "${directory#"$volume"} is made 0700"
+        verdict "[ \"\$(permissions '$directory')\" = drwx------ ]" "${directory#"$volume"} is made 0700"
     done
-    verdict "[ \"\$(stat -f %Sp '$etc/vigil.yaml')\" = -rw------- ]" "a configuration file is put in place 0600"
+    verdict "[ \"\$(permissions '$etc/vigil.yaml')\" = -rw------- ]" "a configuration file is put in place 0600"
     verdict "cmp -s '$shipped/collectors/users.yaml' '$etc/collectors/users.yaml'" "a fresh install gets the shipped defaults"
 
     echo "retention_days: 30" >> "$etc/vigil.yaml"
@@ -353,7 +365,13 @@ pkg)      build_pkg ;;
 archive)  build_archive ;;
 check)    check_pkg; check_scripts ;;
 scripts)  check_scripts ;;
-all)      build_binaries; build_pkg; build_archive; check_pkg; check_scripts ;;
+all)
+    build_binaries
+    build_pkg
+    build_archive
+    if [ "$HOST" = Darwin ]; then check_pkg; fi
+    check_scripts
+    ;;
 *)
     echo "usage: env/scripts/package-macos.sh {all|binaries|stage|pkg|archive|check|scripts}" >&2
     exit 2

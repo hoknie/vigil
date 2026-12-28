@@ -102,7 +102,7 @@ com.apple.quarantine <file>` takes it off once you have checked the checksum.
 
 ## With Homebrew
 
-    brew install hoknie/vigil/vigil
+    brew install hoknie/formula/vigil
     vigild configure
     brew services start vigil
     vigil ui

@@ -8,7 +8,6 @@ ROOT="$PWD"
 OUT="${OUT:-$ROOT/dist}"
 RELEASE="${RELEASE:-$OUT/release}"
 TEMPLATE="$ROOT/packaging/homebrew/vigil.rb"
-TAP_README="$ROOT/packaging/homebrew/README.md"
 LOCAL_TAP="vigil-check/local"
 REPOSITORY="${REPOSITORY:-hoknie/vigil}"
 
@@ -106,7 +105,6 @@ publish() {
     [ -f "$RELEASE/vigil.rb" ] || die "$RELEASE/vigil.rb is missing: run 'env/scripts/homebrew.sh formula' first"
     mkdir -p "$tap/Formula"
     cp "$RELEASE/vigil.rb" "$tap/Formula/vigil.rb"
-    cp "$TAP_README" "$tap/README.md"
     echo "$tap/Formula/vigil.rb"
 }
 
