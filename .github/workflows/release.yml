@@ -100,4 +100,4 @@ jobs:
     needs: homebrew
     uses: ./.github/workflows/homebrew.yml
     secrets:
-      HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+      HOMEBREW_TAP_SSH_KEY: ${{ secrets.HOMEBREW_TAP_SSH_KEY }}
