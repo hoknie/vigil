@@ -3,7 +3,7 @@ name: Publish Homebrew formula
 on:
   workflow_call:
     secrets:
-      HOMEBREW_TAP_TOKEN:
+      HOMEBREW_TAP_SSH_KEY:
         required: true
   workflow_dispatch:
 
@@ -36,13 +36,16 @@ jobs:
           repository: hoknie/homebrew-formula
           path: tap
           fetch-depth: 0
-          token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          ssh-key: ${{ secrets.HOMEBREW_TAP_SSH_KEY }}
       - name: Update only vigil
         run: |
           install -m 644 dist/vigil.rb tap/Formula/vigil.rb
           cd tap
           git add Formula/vigil.rb
-          if git diff --cached --quiet; then exit 0; fi
+          if git diff --cached --quiet; then
+            git push --dry-run origin HEAD:main
+            exit 0
+          fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -m "vigil ${TAG#v}"
           for attempt in 1 2 3; do
